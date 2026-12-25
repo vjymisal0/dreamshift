@@ -131,6 +131,14 @@ test('a redirection after an install is not a package', () => {
   assert.deepEqual(loose('pip install requests==2.32.5 &>/dev/null flask'), ['pip install flask'])
 })
 
+test('the value of an npm or pip option is not a package', () => {
+  for (const c of ['npm install --omit dev', 'npm i --include optional', 'npm i --loglevel error', 'pip install -c constraints.txt requests==2.31.0', 'pip install --target build requests==2.31.0', 'pip install -t build --timeout 60 requests==2.31.0'])
+    assert.deepEqual(loose(c), [], c)
+  assert.deepEqual(loose('npm install --omit dev left-pad'), ['npm install left-pad'])
+  assert.deepEqual(loose('pip install -c constraints.txt requests'), ['pip install requests'])
+  assert.deepEqual(loose('yarn add --include left-pad'), ['yarn add left-pad'], 'no option of yarn')
+})
+
 test('a pinned version younger than 3 days is refused; an unknown age passes', async () => {
   const now = Date.parse('2026-11-27T12:00:00Z')
   const lookup = async p => (p.name === 'fresh' ? now - 5 * 3_600_000 : p.name === 'old' ? now - 10 * 86_400_000 : null)

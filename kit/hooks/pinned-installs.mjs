@@ -40,10 +40,13 @@ function argsAfter(cmd, index) {
   return (end < 0 ? rest : rest.slice(0, end)).trim().split(/\s+/).filter(Boolean)
 }
 const PKG_OPTS_WITH_VALUE = new Set(['--registry', '--prefix', '-C', '--dir', '--cache', '--python', '-p', '--from', '--with', '--index-url', '-i', '--extra-index-url', '--package'])
+// Options with a value that only npm, or only pip and uv, has: elsewhere the next word may be a package.
+const NPM_OPTS_WITH_VALUE = new Set([...PKG_OPTS_WITH_VALUE, '--omit', '--include', '--loglevel'])
+const PIP_OPTS_WITH_VALUE = new Set([...PKG_OPTS_WITH_VALUE, '-c', '--constraint', '-t', '--target', '--timeout'])
 // A redirection (2>&1, >/dev/null, > log, &>> log, < in): the operator and its target, attached or the next word.
 const REDIRECT = /^(?:\d+|&)?(?:>>|>&|<&|<<<|<<|<>|>|<)(.*)$/
 /** The package words (not options, not values of options, not redirections) of an install command. */
-function packages(words) {
+function packages(words, withValue = PKG_OPTS_WITH_VALUE) {
   const out = []
   for (let i = 0; i < words.length; i++) {
     const redirect = REDIRECT.exec(words[i])
@@ -52,7 +55,7 @@ function packages(words) {
       continue
     }
     const w = words[i].replace(/^['"]|['"]$/g, '')
-    if (PKG_OPTS_WITH_VALUE.has(w)) {
+    if (withValue.has(w)) {
       i++
       continue
     }
@@ -116,7 +119,7 @@ export function check(call) {
     for (const m of cmd.matchAll(new RegExp(AT + re, 'g'))) {
       const words = argsAfter(cmd, m.index + m[0].length)
       if (opts.needs && !words.some(w => opts.needs.includes(w))) continue
-      for (const p of packages(words)) {
+      for (const p of packages(words, label.startsWith('npm ') ? NPM_OPTS_WITH_VALUE : undefined)) {
         if (local(p)) continue
         const v = npmVersion(p)
         if (!exact(v)) loose.push(`${label} ${p}`)
@@ -161,7 +164,7 @@ export function check(call) {
     for (const m of cmd.matchAll(new RegExp(AT + re, 'g'))) {
       const words = argsAfter(cmd, m.index + m[0].length)
       if (words.some(w => w === '-g' || w === '--global')) continue
-      for (const p of packages(words)) {
+      for (const p of packages(words, label.startsWith('npm ') ? NPM_OPTS_WITH_VALUE : undefined)) {
         if (local(p)) continue
         const v = npmVersion(p)
         if (!exact(v)) loose.push(`${label} ${p}`)
@@ -176,7 +179,7 @@ export function check(call) {
       if (words.includes('-r') || words.includes('--requirement') || words.includes('-e') || words.includes('--editable')) continue
       // --from PKG names the package the command comes from; --with PKG (repeatable, comma lists) adds more.
       const from = optionValues(words, ['--from'])
-      const list = [...(from.length ? from : firstOnly ? packages(words).slice(0, 1) : packages(words)), ...optionValues(words, ['--with'], true)]
+      const list = [...(from.length ? from : firstOnly ? packages(words, PIP_OPTS_WITH_VALUE).slice(0, 1) : packages(words, PIP_OPTS_WITH_VALUE)), ...optionValues(words, ['--with'], true)]
       for (const p of list) {
         if (local(p) || p === '.') continue
         const s = pySplit(p.replace(/^['"]|['"]$/g, ''))
