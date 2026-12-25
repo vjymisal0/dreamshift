@@ -6947,6 +6947,8 @@ export function App() {
       if (id === "palette") setPalette((p) => !p);
       // ⌘, is the menu's accelerator now, so the page never sees the key: open or close, as the key does.
       else if (id === "settings") (setPalette(false), toggleSettingsFull());
+      // Without a Working tab the command list has no Working: switchTab goes to Active, as G W does.
+      else if (id === "tab-working") (setPalette(false), switchTab("working"));
       else {
         setPalette(false);
         runCmd(id);
@@ -6954,7 +6956,7 @@ export function App() {
     };
     window.addEventListener("taskdesk:cmd", on);
     return () => window.removeEventListener("taskdesk:cmd", on);
-  }, [runCmd]);
+  }, [runCmd, switchTab]);
 
   // ⇧U loads a waiting new version. Capture phase: the docked browser's picture and an open (unfocused) reply box take
   // letters for themselves, but this key must work wherever the banner shows, except in a real text field.
