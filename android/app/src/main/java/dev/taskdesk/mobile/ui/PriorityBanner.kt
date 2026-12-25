@@ -68,6 +68,7 @@ fun PriorityBanner(
     onLater: () -> Unit,
     peek: PeekActions? = null,
     offline: Boolean = false,
+    onTyping: (Boolean) -> Unit = {},
 ) {
     val p = LocalPalette.current
     val shape = RoundedCornerShape(12.dp)
@@ -75,7 +76,9 @@ fun PriorityBanner(
     val bannerKey = "${t.id}:${t.viewAt}:${t.updatedAt}"
     var askId by remember(bannerKey) { mutableStateOf<String?>(null) }
     var cardQuestion by remember(bannerKey) { mutableStateOf<String?>(null) }
-    var answer by remember(bannerKey) { mutableStateOf("") }
+    // Not by bannerKey: updatedAt moves while the same card waits, and the typed answer must stay.
+    var answer by remember(t.id, t.viewAt) { mutableStateOf("") }
+    LaunchedEffect(answer.isNotEmpty()) { onTyping(answer.isNotEmpty()) }
     var sending by remember(bannerKey) { mutableStateOf(false) }
     var sendError by remember(bannerKey) { mutableStateOf<String?>(null) }
     LaunchedEffect(bannerKey, peek) {

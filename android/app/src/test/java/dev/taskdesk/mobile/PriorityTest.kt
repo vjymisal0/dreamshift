@@ -84,6 +84,11 @@ class PriorityTest {
         // It stays while the task still waits, and goes when its chat is opened.
         assertEquals("p", Priority.headsUp(listOf(asks), b.keys, b.show, null, emptySet(), now).show?.id)
         assertNull(Priority.headsUp(listOf(asks), b.keys, b.show, "p", emptySet(), now).show)
+        // A quick answer being written keeps the banner on its chat; the newer one shows once that is done.
+        val other = asks.copy(id = "o")
+        val held = Priority.headsUp(listOf(asks, other), b.keys, b.show, null, emptySet(), now, typing = true)
+        assertEquals("p", held.show?.id)
+        assertEquals("o", Priority.headsUp(listOf(other), held.keys, held.show, null, emptySet(), now).show?.id)
         // Later hides it for this card.
         assertNull(Priority.headsUp(listOf(asks), b.keys, b.show, null, setOf(Priority.key(asks)), now).show)
         // Not for the open task, nor for a task without priority or with priority over.

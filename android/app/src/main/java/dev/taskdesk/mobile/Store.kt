@@ -279,6 +279,8 @@ class Store(app: Application) : AndroidViewModel(app) {
     val headsUp = MutableStateFlow<TaskItem?>(null)
     /** The waiting priority tasks at the last read (null before the first one) and the stays put off with Later. */
     private var headsUpKeys: Set<String>? = null
+    /** The banner's quick answer has text: it stays on its chat (Priority.headsUp). */
+    var headsUpTyping = false
     private val headsUpLater = mutableSetOf<String>()
 
     fun setSegment(s: Segment) { _segment.value = s }
@@ -908,7 +910,7 @@ class Store(app: Application) : AndroidViewModel(app) {
                 // Archived tasks stay only when this run loaded them in pages (an old saved list may have stale ones).
                 val list = TaskListMerge.loaded(if (archiveStarted) tasks.value.filter { it.id !in starting } else emptyList(), got)
                 tasks.value = withStarting(list)
-                val hu = Priority.headsUp(list, headsUpKeys, headsUp.value, openTask.value, headsUpLater, System.currentTimeMillis().toDouble())
+                val hu = Priority.headsUp(list, headsUpKeys, headsUp.value, openTask.value, headsUpLater, System.currentTimeMillis().toDouble(), headsUpTyping)
                 headsUpKeys = hu.keys
                 headsUp.value = hu.show
                 // The ETag goes with the saved list only when that list is exactly the server's (no archive pages in it).

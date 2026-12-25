@@ -48,3 +48,8 @@ export const PRIORITY_CHOICES: { label: string; minutes: number }[] = [
   { label: 'For 2 hours', minutes: 120 }, // i18n-ignore (translated at render)
   { label: 'For 4 hours', minutes: 240 }, // i18n-ignore (translated at render)
 ];
+
+/** The chat the priority pop-up shows: the one held (its quick answer is being written) while it still waits, else the first. */
+export function pickTop<T extends { id: string }>(list: T[], heldId: string | null): T | null {
+  return list.find((t) => t.id === heldId) ?? list[0] ?? null;
+}

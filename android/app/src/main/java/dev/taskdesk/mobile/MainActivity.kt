@@ -1213,6 +1213,7 @@ class MainActivity : ComponentActivity() {
                     onLater = store::laterHeadsUp,
                     peek = dev.taskdesk.mobile.ui.PeekActions(store::openAskOf) { text, askId -> store.quickAnswer(banner, text, askId) },
                     offline = offline,
+                    onTyping = { store.headsUpTyping = it },
                 )
             }
             if (paired) {

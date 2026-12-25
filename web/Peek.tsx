@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, type ChatEvent, type Task } from "./api.ts";
 import { CHAT_TAIL } from "./chattail.ts";
-import { isPriority } from "./priority.ts";
+import { isPriority, pickTop } from "./priority.ts";
 import { viewOf } from "./view.ts";
 import { getLang, translate, useT } from "./i18n.ts";
 import { noMarks } from "./headline.ts";
@@ -38,9 +38,13 @@ export function Peek({ tasks, selected, now, onOpen, flash }: { tasks: Task[]; s
   const tr = useT();
   const [away, setAway] = useState<Set<string>>(() => new Set());
   const list = useMemo(() => waiting(tasks, selected, away, now), [tasks, selected, away, now]);
-  const top = list[0] ?? null;
   const [card, setCard] = useState<Open | null>(null);
   const [text, setText] = useState("");
+  // While the quick answer has text or focus, another chat that starts to wait does not take the pop-up over.
+  const [focused, setFocused] = useState(false);
+  const shown = useRef<string | null>(null);
+  const top = pickTop(list, focused || text ? shown.current : null);
+  shown.current = top?.id ?? null;
   const [sending, setSending] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const topKey = top ? keyOf(top) : null;
@@ -48,6 +52,7 @@ export function Peek({ tasks, selected, now, onOpen, flash }: { tasks: Task[]; s
   useEffect(() => {
     setCard(null);
     setText("");
+    setFocused(false);
     if (!top) return;
     let live = true;
     // The chat's end is enough (it brings the newest card along): a Bot's whole chat is tens of MB.
@@ -112,6 +117,8 @@ export function Peek({ tasks, selected, now, onOpen, flash }: { tasks: Task[]; s
               aria-label={tr("Quick answer")}
               disabled={sending}
               onChange={(e) => setText(e.target.value)}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") send();
                 else if (e.key === "Escape") input.current?.blur();

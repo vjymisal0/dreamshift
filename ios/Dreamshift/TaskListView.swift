@@ -127,6 +127,8 @@ struct TaskListView: View {
     }
     /// The priority heads-up: the task whose new card shows in the banner at the top (PriorityHeadsUp), nil: none.
     @State private var headsUp: String?
+    /// The banner's quick answer has text: it stays on its chat.
+    @State private var headsUpTyping = false
     /// The priority cards already seen (nil until the first list from the server: what waited then gets no banner;
     /// a push brought it already).
     @State private var seenCards: Set<CardKey>?
@@ -318,7 +320,8 @@ struct TaskListView: View {
                     } catch {
                         return error.localizedDescription
                     }
-                })
+                }, typing: { headsUpTyping = $0 })
+                .id(id)
                 .padding(.horizontal, 12).padding(.top, 4)
                 .transition(.move(edge: .top).combined(with: .opacity))
             }
@@ -527,9 +530,12 @@ struct TaskListView: View {
         guard store.fetched else { return }
         if let h = headsUp, !keys.contains(where: { $0.id == h }) { headsUp = nil }
         guard let seen = seenCards else { seenCards = Set(keys); return }
+        // While a quick answer is being written the banner stays; newer cards stay unseen and show after it.
+        if headsUp != nil, headsUpTyping { return }
         seenCards = seen.union(keys)
         // Not for the task I look at right now.
         guard let card = keys.first(where: { !seen.contains($0) && !(tab == .tasks && selected == $0.id) }) else { return }
+        headsUpTyping = false
         headsUp = card.id
         Haptics.warning()
     }
@@ -2000,6 +2006,7 @@ struct PriorityHeadsUp: View {
     let open: () -> Void
     let later: () -> Void
     var reply: ((_ text: String, _ askId: String) async -> String?)? = nil
+    var typing: ((Bool) -> Void)? = nil
     @State private var askId: String?
     @State private var cardQuestion: String?
     @State private var answer = ""
@@ -2062,6 +2069,7 @@ struct PriorityHeadsUp: View {
         .frame(maxWidth: 560)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(tr("Priority: {title}. {line}", ["title": task.title, "line": line]))
+        .onChange(of: answer) { _, v in typing?(!v.isEmpty) }
         .task(id: "\(task.id):\(task.viewAt ?? task.updatedAt)") {
             askId = nil; cardQuestion = nil; answer = ""; sendError = nil
             // The chat's end is enough (the server brings the newest question along); the whole chat of a Bot was 100 MB.
