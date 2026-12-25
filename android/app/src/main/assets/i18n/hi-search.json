@@ -1,0 +1,17 @@
+{
+  "Clear search": "खोज साफ़ करें",
+  "No {things} match “{q}”.": "नंबर {things} मैच {q}।",
+  "to-dos": "करने के लिए",
+  "chats": "चैट",
+  "folders": "फ़ोल्डर",
+  "languages": "भाषाएँ",
+  "models": "मॉडल",
+  "password managers": "कूटशब्द प्रबंधक",
+  "passwords": "कूटशब्द",
+  "Pick Other (CSV) when your app exports a CSV file.": "जब आपका ऐप CSV फ़ाइल का निर्यात करता है तो अन्य (CSV) चुनें।",
+  "providers or agents": "प्रदाता या एजेंट",
+  "Search models or type an ID": "मॉडल खोजें या एक आई . डी . लिखें",
+  "Search passwords": "कूटशब्द खोजें",
+  "Search services, or paste a connector URL": "सेवाओं को खोजें या कनेक्टर URL चिपकाएँ",
+  "services": "सेवाएँ"
+}

@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { DE_SERVER } from './i18n/de/server.ts';
 import { ES_SERVER } from './i18n/es/server.ts';
 import { FR_SERVER } from './i18n/fr/server.ts';
+import { HI_SERVER } from './i18n/hi/server.ts';
 import { serverTextIn, templateOf } from './i18n/server.ts';
 
 const marks = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(',');
 
-test('every server text has German, Spanish and French that keep their placeholders', () => {
+test('every server text has each supported translation with its placeholders', () => {
   for (const [en, de] of Object.entries(DE_SERVER)) {
     assert.ok(de.trim(), en);
     assert.equal(marks(de), marks(en), en);
@@ -17,6 +18,9 @@ test('every server text has German, Spanish and French that keep their placehold
     const fr = FR_SERVER[en];
     assert.ok(fr && fr.trim(), `missing French server text: ${en}`);
     assert.equal(marks(fr), marks(en), `French placeholder mismatch: ${en}`);
+    const hi = HI_SERVER[en];
+    assert.ok(hi?.trim(), `missing Hindi server text: ${en}`);
+    assert.equal(marks(hi), marks(en), `Hindi placeholder mismatch: ${en}`);
   }
 });
 

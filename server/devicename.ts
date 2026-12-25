@@ -81,6 +81,7 @@ export function personName(person: string | null): string | null {
 /** "Alex's MacBook Pro" / "Alex' MacBook Pro" / "MacBook Pro d’Alex"; "Your", "Dein", "Votre MacBook Pro" without a name. Pure. */
 export function deviceLabel(d: DeviceHint, owner: string | null, lang: Language = 'en'): string {
   const model = deviceModel(d, lang);
+  if (owner && lang === 'hi') return `${owner} का ${model}`;
   // Spanish and French have no 's: the model comes first ("MacBook Pro de Alex", "MacBook Pro d'Alex").
   if (owner) return lang === 'es' ? `${capModel(model)} de ${owner}` : lang === 'fr' ? `${model} ${ofFr(owner)}` : `${possessive(owner, lang)} ${model}`;
   return `${(WORDS[lang] ?? WORDS.en).your} ${model}`;

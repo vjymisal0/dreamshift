@@ -6,8 +6,9 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DE, DE_CORE } from './i18n/de.ts';
 import { FR, FR_CORE } from './i18n/fr.ts';
+import { HI } from './i18n/hi.ts';
 import { PARTS } from './i18n/de/index.ts';
-import { langOf, serverText, translate } from './i18n.ts';
+import { langLocale, langOf, serverText, translate } from './i18n.ts';
 // @ts-ignore: plain .mjs script
 import { scanWeb, keysUsed } from '../scripts/i18n-scan.mjs';
 
@@ -68,10 +69,11 @@ test('a key that starts with a Markdown ## heading keeps its headings', () => {
   assert.equal(translate('en', 'Intro\n## Archive'), 'Intro\n## Archive');
 });
 
-test('langOf: only en, de, es and fr', () => {
+test('langOf accepts supported UI languages', () => {
   assert.equal(langOf('de'), 'de');
   assert.equal(langOf('es'), 'es');
   assert.equal(langOf('fr'), 'fr');
+  assert.equal(langOf('hi'), 'hi');
   assert.equal(langOf('ja'), 'en');
   assert.equal(langOf(undefined), 'en');
 });
@@ -117,6 +119,17 @@ test('every key passed to t() has German and French', () => {
   const missingFr = (keysUsed() as { file: string; key: string }[]).filter((k) => !(k.key in FR)).map((k) => `${k.file}: ${k.key}`);
   assert.deepEqual(missingFr, []);
   assert.deepEqual(Object.keys(DE).filter((k) => !(k in FR)), []);
+});
+
+test('Hindi covers the shared UI keys and keeps their placeholders', () => {
+  const marks = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(',');
+  assert.deepEqual(Object.keys(DE).filter((key) => !HI[key]?.trim()), []);
+  for (const [key, value] of Object.entries(HI)) assert.equal(marks(value), marks(key), key);
+  assert.equal(langLocale('hi'), 'hi-IN');
+  assert.equal(translate('hi', 'Settings'), 'सेटिंग्स');
+  assert.equal(translate('hi', 'Archive##verb'), 'आर्काइव करें');
+  assert.equal(translate('hi', 'No chat here matches “{q}”.', { q: 'डेमो' }), 'यहाँ “डेमो” से मेल खाने वाली कोई चैट नहीं है।');
+  assert.equal(translate('hi', 'Not in the list'), 'Not in the list');
 });
 
 test('a key picked with ?:, || or ?? counts with each of its texts, so each needs German too', () => {

@@ -5,10 +5,10 @@
 // agent's reason stays on the phone's popup.
 import { execFileSync } from 'node:child_process';
 
-export type Lang = 'de' | 'es' | 'fr' | 'en';
+export type Lang = 'de' | 'es' | 'fr' | 'hi' | 'en';
 
 let lang: Lang | null = null;
-/** The computer's language (macOS: the first of AppleLanguages), German, Spanish, French or English; read once. */
+/** The computer's language (macOS: the first of AppleLanguages), German, Spanish, French, Hindi or English; read once. */
 export function macLang(): Lang {
   if (lang) return lang;
   let first = '';
@@ -18,7 +18,7 @@ export function macLang(): Lang {
   } catch {
     first = process.env.LANG ?? '';
   }
-  lang = /^de(?:[-_.]|$)/i.test(first) ? 'de' : /^es(?:[-_.]|$)/i.test(first) ? 'es' : /^fr(?:[-_.]|$)/i.test(first) ? 'fr' : 'en';
+  lang = /^de(?:[-_.]|$)/i.test(first) ? 'de' : /^es(?:[-_.]|$)/i.test(first) ? 'es' : /^fr(?:[-_.]|$)/i.test(first) ? 'fr' : /^hi(?:[-_.]|$)/i.test(first) ? 'hi' : 'en';
   return lang;
 }
 export const _setLang = (l: Lang | null) => void (lang = l);
@@ -58,6 +58,7 @@ export function loginLine(o: { sites: string[]; items: { title: string; host: st
     l === 'de' ? `Dreamshift: dich bei ${sites} anmelden?`
     : l === 'es' ? `Dreamshift: ¿iniciar sesión en ${sites}?`
     : l === 'fr' ? `Dreamshift\u00a0: vous connecter à ${sites}\u202f?`
+    : l === 'hi' ? `Dreamshift: क्या आपको ${sites} पर साइन इन करें?`
     : `Dreamshift: sign you in to ${sites}?`;
   return {
     title,
@@ -72,11 +73,13 @@ export function cardLine(o: { sites: string[]; amount?: string; card: string; ta
     l === 'de' ? (o.submit ? 'Eine Zahlung, Dreamshift drückt auf Bezahlen' : 'Eine Zahlung, der Agent drückt auf Bezahlen')
     : l === 'es' ? (o.submit ? 'Un pago, Dreamshift pulsa pagar' : 'Un pago, el agente pulsa pagar')
     : l === 'fr' ? (o.submit ? 'Un paiement, Dreamshift clique sur Payer' : 'Un paiement, l’agent clique sur Payer')
+    : l === 'hi' ? (o.submit ? 'एक भुगतान, Dreamshift भुगतान पर क्लिक करेगा' : 'एक भुगतान, एजेंट भुगतान पर क्लिक करेगा')
     : o.submit ? 'One payment, Dreamshift presses pay' : 'One payment, the agent presses pay';
   const title =
     l === 'de' ? `Dreamshift: ${o.amount ? `${o.amount} ` : ''}auf ${sites} bezahlen?`
     : l === 'es' ? `Dreamshift: ¿pagar ${o.amount ? `${o.amount} ` : ''}en ${sites}?`
     : l === 'fr' ? `Dreamshift\u00a0: payer ${o.amount ? `${o.amount} ` : ''}sur ${sites}\u202f?`
+    : l === 'hi' ? `Dreamshift: क्या ${sites} पर ${o.amount ? `${o.amount} का ` : ''}भुगतान करें?`
     : `Dreamshift: pay ${o.amount ? `${o.amount} ` : ''}on ${sites}?`;
   return {
     title,
@@ -91,6 +94,7 @@ export function secretLine(o: { sites: string[]; taskTitle: string; minutes: num
     l === 'de' ? `Dreamshift: einen Agenten ${sites} nutzen lassen?`
     : l === 'es' ? `Dreamshift: ¿dejar que un agente use ${sites}?`
     : l === 'fr' ? `Dreamshift\u00a0: autoriser un agent à utiliser ${sites}\u202f?`
+    : l === 'hi' ? `Dreamshift: क्या किसी एजेंट को ${sites} इस्तेमाल करने दें?`
     : `Dreamshift: let an agent use ${sites}?`;
   return { title, info: join([o.taskTitle, duration(o.minutes), o.source]) };
 }
@@ -101,6 +105,7 @@ export function changeLine(o: { lines: string[]; taskTitle: string }, l: Lang = 
     l === 'de' ? 'Dreamshift: dein 1Password ändern?'
     : l === 'es' ? 'Dreamshift: ¿cambiar tu 1Password?'
     : l === 'fr' ? 'Dreamshift\u00a0: modifier votre 1Password\u202f?'
+    : l === 'hi' ? 'Dreamshift: क्या आपका 1Password बदलें?'
     : 'Dreamshift: change your 1Password?';
   return { title, info: [o.lines.join('\n'), o.taskTitle].filter(Boolean).join('\n') };
 }

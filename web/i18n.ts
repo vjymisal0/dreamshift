@@ -5,34 +5,37 @@ import { Fragment, createElement, useCallback, useSyncExternalStore, type ReactN
 import { DE } from './i18n/de.ts';
 import { ES } from './i18n/es.ts';
 import { FR } from './i18n/fr.ts';
+import { HI } from './i18n/hi.ts';
 import { serverTextIn } from './i18n/server.ts';
 import { whenText } from './when.ts';
 import { keyText } from './keys.ts';
 
-export type Lang = 'en' | 'de' | 'es' | 'fr';
+export type Lang = 'en' | 'de' | 'es' | 'fr' | 'hi';
 
 export const LANGUAGES: readonly { code: Lang; name: string; native: string }[] = [
   { code: 'en', name: 'English', native: 'English' },
   { code: 'de', name: 'German', native: 'Deutsch' },
   { code: 'es', name: 'Spanish', native: 'Español' },
   { code: 'fr', name: 'French', native: 'Français' },
+  { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
 ];
 
 export const LANG_KEY = 'taskdesk-lang';
 
-export const langOf = (v: unknown): Lang => (v === 'de' || v === 'es' || v === 'fr' ? v : 'en');
+export const langOf = (v: unknown): Lang => (v === 'de' || v === 'es' || v === 'fr' || v === 'hi' ? v : 'en');
 
 export const DICTS: Record<Lang, Readonly<Record<string, string>>> = {
   en: {},
   de: DE,
   es: ES,
   fr: FR,
+  hi: HI,
 };
 
 function readInitial(): Lang {
   try {
     const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(LANG_KEY) : null;
-    if (saved === 'en' || saved === 'de' || saved === 'es' || saved === 'fr') return saved;
+    return langOf(saved);
   } catch {
     // storage blocked
   }
@@ -88,7 +91,7 @@ export function subscribeLang(fn: () => void): () => void {
 }
 
 export function langLocale(lang: Lang = current): string {
-  return lang === 'de' ? 'de-DE' : lang === 'es' ? 'es-ES' : lang === 'fr' ? 'fr-FR' : 'en-GB';
+  return lang === 'de' ? 'de-DE' : lang === 'es' ? 'es-ES' : lang === 'fr' ? 'fr-FR' : lang === 'hi' ? 'hi-IN' : 'en-GB';
 }
 
 /** The locale for dates and numbers shown in the UI; undefined in English, so English keeps the system's format. */

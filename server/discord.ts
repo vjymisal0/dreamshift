@@ -157,7 +157,7 @@ export function discordStatus(person: string | null): DiscordStatus {
 }
 
 /** Discord's locales for the app's other languages (Spanish has two: Spain and Latin America). */
-const LOCALES = { de: 'de', 'es-ES': 'es', 'es-419': 'es', fr: 'fr' } as const;
+const LOCALES = { de: 'de', 'es-ES': 'es', 'es-419': 'es', fr: 'fr', hi: 'hi' } as const;
 
 /** The slash commands, for direct messages with the bot (context 1) of a bot added to a server (integration type 0). */
 const COMMANDS = [

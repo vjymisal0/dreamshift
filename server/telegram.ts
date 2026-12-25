@@ -207,7 +207,7 @@ async function connect(person: string | null) {
         await call(sec.token, 'deleteWebhook', {});
         await call(sec.token, 'setMyCommands', { commands: TG_COMMANDS }).catch(() => {});
         // Telegram shows the menu in the language of the person's Telegram app: each of the app's languages gets its own.
-        for (const lang of ['de', 'es', 'fr'] as const) {
+        for (const lang of ['de', 'es', 'fr', 'hi'] as const) {
           await call(sec.token, 'setMyCommands', { commands: TG_COMMANDS.map((c) => ({ ...c, description: serverTextIn(lang, c.description) })), language_code: lang }).catch(() => {});
         }
         conn.state = 'connected';

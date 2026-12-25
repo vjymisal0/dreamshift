@@ -1,14 +1,14 @@
 import Foundation
 import SwiftUI
 
-// The app's language, the same per-person setting the web uses (`language` in /api/me, web/i18n.ts): English, German, Spanish or French.
+// The app's language, the same per-person setting the web uses (`language` in /api/me, web/i18n.ts): English, German, Spanish, French or Hindi.
 // English text is the key; each language lives in i18n/i18n-<lang>-*.json (one file per area, merged at start).
 // Call tr("Settings") for every text a person reads; tr("Hi {name}", ["name": n]) fills {marks}.
 // A key may carry a context after "##" when one English word needs two translations: tr("Archive##verb").
 // scripts/i18n-phone-scan.mjs lists text that does not go through tr(); web/i18n-phone.test.ts runs it.
 
 enum Lang: String, CaseIterable {
-    case en, de, es, fr
+    case en, de, es, fr, hi
 
     var native: String {
         switch self {
@@ -16,6 +16,7 @@ enum Lang: String, CaseIterable {
         case .de: return "Deutsch"
         case .es: return "Español"
         case .fr: return "Français"
+        case .hi: return "हिन्दी"
         }
     }
 
@@ -25,6 +26,7 @@ enum Lang: String, CaseIterable {
         case .de: return Locale(identifier: "de_DE")
         case .es: return Locale(identifier: "es_ES")
         case .fr: return Locale(identifier: "fr_FR")
+        case .hi: return Locale(identifier: "hi_IN")
         }
     }
 }
@@ -44,7 +46,7 @@ final class L10n: ObservableObject {
         // screenshots, a team Mac that keeps its simulator between runs) must not turn them non-English.
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
             lang = .en
-            dicts = [.de: L10n.load(.de), .es: L10n.load(.es), .fr: L10n.load(.fr)]
+            dicts = [.de: L10n.load(.de), .es: L10n.load(.es), .fr: L10n.load(.fr), .hi: L10n.load(.hi)]
             return
         }
         let shared = L10n.groupDefaults?.string(forKey: L10n.key)
@@ -52,11 +54,11 @@ final class L10n: ObservableObject {
         // Nothing saved (the notification and AutoFill extensions have no App Group, a fresh install before /api/me):
         // the phone's own language.
         let preferred = Locale.preferredLanguages.first ?? ""
-        let device: Lang = preferred.hasPrefix("de") ? .de : preferred.hasPrefix("es") ? .es : preferred.hasPrefix("fr") ? .fr : .en
+        let device: Lang = preferred.hasPrefix("de") ? .de : preferred.hasPrefix("es") ? .es : preferred.hasPrefix("fr") ? .fr : preferred.hasPrefix("hi") ? .hi : .en
         lang = Lang(rawValue: shared ?? own ?? "") ?? device
         // A language saved before the App Group had it (an older build): copy it over, so the extensions see it too.
         if shared == nil, let own { L10n.groupDefaults?.set(own, forKey: L10n.key) }
-        dicts = [.de: L10n.load(.de), .es: L10n.load(.es), .fr: L10n.load(.fr)]
+        dicts = [.de: L10n.load(.de), .es: L10n.load(.es), .fr: L10n.load(.fr), .hi: L10n.load(.hi)]
     }
 
     /// The App Group the app shares with its extensions (`TDShareGroup` in each target's Info.plist, the entitlement

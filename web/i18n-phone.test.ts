@@ -5,14 +5,16 @@ import assert from 'node:assert/strict';
 import { DE } from './i18n/de.ts';
 import { ES } from './i18n/es.ts';
 import { FR } from './i18n/fr.ts';
+import { HI } from './i18n/hi.ts';
 // @ts-ignore: plain .mjs script
 import { scanApp, scanSource, keysUsed, dictFiles, dictOf, engineKeys } from '../scripts/i18n-phone-scan.mjs';
 
 const APPS = ['ios', 'android'] as const;
-const LANGS: readonly { code: 'de' | 'es' | 'fr'; name: string; web: Record<string, string> }[] = [
+const LANGS: readonly { code: 'de' | 'es' | 'fr' | 'hi'; name: string; web: Record<string, string> }[] = [
   { code: 'de', name: 'German', web: DE },
   { code: 'es', name: 'Spanish', web: ES },
   { code: 'fr', name: 'French', web: FR },
+  { code: 'hi', name: 'Hindi', web: HI },
 ];
 const marks = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(',');
 
@@ -76,9 +78,9 @@ test('the scan finds text in a fallback and in a done: argument', () => {
 });
 
 // The iPhone's permission prompts (camera, microphone, Face ID, …) are iOS's own dialogs: their English is
-// INFOPLIST_KEY_NS…UsageDescription in ios/project.yml, their German, Spanish and French each target's
+// INFOPLIST_KEY_NS…UsageDescription in ios/project.yml, their translations in each target's
 // <lang>.lproj/InfoPlist.strings, which iOS shows in the phone's language.
-test('ios: every permission prompt has German, Spanish and French', async () => {
+test('ios: every permission prompt has each supported translation', async () => {
   const { readFileSync } = await import('node:fs');
   const yml = readFileSync(new URL('../ios/project.yml', import.meta.url), 'utf8');
   const targets = yml.slice(yml.indexOf('\ntargets:')).split(/\n  (?=\w+:\n)/).slice(1);
@@ -87,12 +89,12 @@ test('ios: every permission prompt has German, Spanish and French', async () => 
     const name = block.slice(0, block.indexOf(':'));
     const keys = [...block.matchAll(/INFOPLIST_KEY_(NS\w+UsageDescription): (.+)/g)].map((m) => m[1]);
     if (!keys.length) continue;
-    for (const lang of ['de', 'es', 'fr']) {
+    for (const { code: lang } of LANGS) {
       const file = new URL(`../ios/${name}/${lang}.lproj/InfoPlist.strings`, import.meta.url);
       const have = Object.fromEntries([...readFileSync(file, 'utf8').matchAll(/^"(\w+)" = "((?:[^"\\]|\\.)+)";$/gm)].map((m) => [m[1], m[2]]));
       assert.deepEqual(Object.keys(have).sort(), [...new Set(keys)].sort(), `${name} ${lang}`);
       seen += keys.length;
     }
   }
-  assert.ok(seen >= 3 * 7, `found the prompts (${seen})`);
+  assert.ok(seen >= LANGS.length * 7, `found the prompts (${seen})`);
 });

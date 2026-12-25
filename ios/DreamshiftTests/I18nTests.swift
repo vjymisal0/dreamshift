@@ -33,4 +33,10 @@ final class I18nTests: XCTestCase {
         XCTAssertEqual(translate(.fr, "Settings", dict: fr), "Paramètres")
         XCTAssertEqual(translate(.fr, "Archive##verb", dict: fr), "Archiver")
     }
+
+    func testBundleHasHindi() {
+        let hi = L10n.load(.hi, bundle: Bundle(for: Store.self))
+        XCTAssertEqual(translate(.hi, "Settings", dict: hi), "सेटिंग्स")
+        XCTAssertEqual(translate(.hi, "Archive##verb", dict: hi), "आर्काइव करें")
+    }
 }
