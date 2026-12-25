@@ -109,3 +109,9 @@ test('cleanTitle: a quoted word at the end keeps both quotes; quotes around the 
   assert.equal(parseBriefTitle('Title: Fix login\n**Summary:** Fix the login bug**').brief, 'Fix the login bug');
   assert.equal(parseBriefTitle('Title: Fix login\n**Summary:** Fix **auth**').brief, 'Fix **auth**');
 });
+
+test('parseBriefTitle: Hindi labels and final danda', () => {
+  assert.deepEqual(parseBriefTitle('शीर्षक: लॉगिन ठीक करें।\nसारांश: लॉगिन पेज की गड़बड़ी दूर करें।'), {
+    title: 'लॉगिन ठीक करें', brief: 'लॉगिन पेज की गड़बड़ी दूर करें।',
+  });
+});

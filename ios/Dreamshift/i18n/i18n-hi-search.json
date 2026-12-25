@@ -1,0 +1,15 @@
+{
+  "Clear search": "खोज साफ़ करें",
+  "No {things} match “{q}”.": "नंबर {things} मैच {q}।",
+  "to-dos": "करने के लिए",
+  "chats": "चैट",
+  "folders": "फ़ोल्डर",
+  "items": "वस्तुएँ",
+  "languages": "भाषाएँ",
+  "models": "मॉडल",
+  "No languages to add.": "जोड़ने के लिए कोई भाषा नहीं है।",
+  "providers and agents": "प्रदाता और एजेंट",
+  "Search models, or type an ID": "मॉडल खोजें या एक आईडी टाइप करें",
+  "Search passwords": "कूटशब्द खोजें",
+  "sites": "साइटें"
+}

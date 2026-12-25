@@ -1213,10 +1213,12 @@ const FR = {
   "Stay": "Rester",
 };
 
-const DICTS = { en: {}, de: DE, es: ES, fr: FR };
+const HI = require('./i18n-hi.cjs');
+
+const DICTS = { en: {}, de: DE, es: ES, fr: FR, hi: HI };
 
 /** The language codes the app knows; anything else is English. */
-const langOf = (v) => (v === 'de' || v === 'es' || v === 'fr' ? v : 'en');
+const langOf = (v) => (v === 'de' || v === 'es' || v === 'fr' || v === 'hi' ? v : 'en');
 
 /** The text of `key` in `lang` with its {marks} filled from `vars` (a missing mark stays as it is). Pure. */
 function tr(lang, key, vars) {
@@ -1240,4 +1242,4 @@ const t = (key, vars) => tr(current, key, vars);
 /** Text for the start and setup pages' HTML. */
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-module.exports = { DE, ES, FR, DICTS, langOf, tr, t, setLang, getLang, esc };
+module.exports = { DE, ES, FR, HI, DICTS, langOf, tr, t, setLang, getLang, esc };

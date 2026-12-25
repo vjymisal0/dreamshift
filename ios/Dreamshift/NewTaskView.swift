@@ -1131,6 +1131,7 @@ struct AppView: View {
                     Text("Deutsch").tag(Lang.de) // i18n-ignore
                     Text("Español").tag(Lang.es) // i18n-ignore
                     Text("Français").tag(Lang.fr) // i18n-ignore
+                    Text("हिन्दी").tag(Lang.hi) // i18n-ignore
                 }
                 Picker(tr(A.appearance), selection: Binding<AppTheme>(get: { AppTheme(rawValue: appThemeRaw) ?? .system }, set: { appThemeRaw = $0.rawValue })) {
                     Text(tr("System")).tag(AppTheme.system)

@@ -110,9 +110,9 @@ test('connect, register commands, link with a code, then only the linked user is
   assert.deepEqual(
     cmds.map((c) => [c.name, c.contexts, c.description_localizations]),
     [
-      ['new', [1], { de: 'Einen neuen Chat starten', 'es-ES': 'Iniciar un chat nuevo', 'es-419': 'Iniciar un chat nuevo', fr: 'Démarrer une nouvelle discussion' }],
-      ['stop', [1], { de: 'Stoppen, was der Agent gerade tut', 'es-ES': 'Detener lo que está haciendo el agente', 'es-419': 'Detener lo que está haciendo el agente', fr: 'Arrêter ce que l’agent est en train de faire' }],
-      ['help', [1], { de: 'Was du hier schreiben kannst', 'es-ES': 'Qué puedes escribir aquí', 'es-419': 'Qué puedes escribir aquí', fr: 'Ce que vous pouvez écrire ici' }],
+      ['new', [1], { de: 'Einen neuen Chat starten', 'es-ES': 'Iniciar un chat nuevo', 'es-419': 'Iniciar un chat nuevo', fr: 'Démarrer une nouvelle discussion', hi: 'नई चैट शुरू करें' }],
+      ['stop', [1], { de: 'Stoppen, was der Agent gerade tut', 'es-ES': 'Detener lo que está haciendo el agente', 'es-419': 'Detener lo que está haciendo el agente', fr: 'Arrêter ce que l’agent est en train de faire', hi: 'एजेंट का मौजूदा काम रोकें' }],
+      ['help', [1], { de: 'Was du hier schreiben kannst', 'es-ES': 'Qué puedes escribir aquí', 'es-419': 'Qué puedes escribir aquí', fr: 'Ce que vous pouvez écrire ici', hi: 'यहाँ आप क्या लिख सकते हैं' }],
     ],
   );
   assert.equal(dc.discordChannel.live(null), false, 'not live without a linked user');

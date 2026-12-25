@@ -71,6 +71,7 @@ test('connect, link with a code, then only the linked account is let in', async 
     ['de', ['Einen neuen Chat starten', 'Stoppen, was der Agent tut', 'Was ich kann']],
     ['es', ['Iniciar un chat nuevo', 'Detener lo que hace el agente', 'Lo que puedo hacer']],
     ['fr', ['Démarrer une nouvelle discussion', 'Arrêter ce que fait l’agent', 'Ce que je sais faire']],
+    ['hi', ['नई चैट शुरू करें', 'एजेंट का मौजूदा काम रोकें', 'मैं क्या कर सकता हूँ']],
   ]);
 
   // A stranger, and a stranger with a wrong code: ignored, nothing sent.

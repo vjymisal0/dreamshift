@@ -72,8 +72,8 @@ export function unwrapQuotes(s: string): string {
 }
 
 /** The labels of the two lines. A model that writes them in the app's language often translates the label too. */
-const TITLE = 'title|titel|titre|t[ií]tulo';
-const SUMMARY = 'summary|zusammenfassung|r[ée]sumé|resumen';
+const TITLE = 'title|titel|titre|t[ií]tulo|शीर्षक';
+const SUMMARY = 'summary|zusammenfassung|r[ée]sumé|resumen|सारांश';
 const BEFORE = '^\\s*(?:[-*•]|\\d+[.)])?\\s*(?:\\*\\*)?\\s*';
 const TITLE_LABEL = new RegExp(`${BEFORE}(?:${TITLE})\\s*(?:\\*\\*)?\\s*:\\s*(?:\\*\\*(?!\\*))?`, 'i');
 const SUMMARY_LABEL = new RegExp(`${BEFORE}(?:${SUMMARY})\\s*(?:\\*\\*)?\\s*:\\s*(?:\\*\\*)?`, 'i');
@@ -87,7 +87,7 @@ export function cleanTitle(raw: string): string {
   )
     .trim();
   const u = unwrapQuotes(t0)
-    .replace(/[.。]+$/, '')
+    .replace(/[.。।]+$/, '')
     .replace(/\s+/g, ' ')
     .trim();
   // Once more after the period: quotes before a final period ("Fix login".) go too.

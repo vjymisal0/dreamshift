@@ -1,0 +1,7 @@
+/* Hindi descriptions for the system permission prompts. */
+"NSLocalNetworkUsageDescription" = "यह ऐप Dreamshift नेटवर्क के ज़रिए आपके Dreamshift सर्वर से कनेक्ट होता है।";
+"NSFaceIDUsageDescription" = "जब आप किसी एजेंट के अनुरोध को मंज़ूरी देते हैं, तब Face ID सुरक्षित खाते या वेबसाइट लॉगिन को अनलॉक करता है।";
+"NSCameraUsageDescription" = "Dreamshift का पेयरिंग QR कोड स्कैन करें और चैट में अटैच करने के लिए फ़ोटो लें।";
+"NSMicrophoneUsageDescription" = "डिक्टेशन आपकी आवाज़ रिकॉर्ड करता है और उसे इस डिवाइस पर या Dreamshift में टेक्स्ट में बदलता है।";
+"NSSpeechRecognitionUsageDescription" = "आपके बोलते समय डिक्टेशन आपके शब्द तुरंत दिखाता है और इस डिवाइस पर अंतिम टेक्स्ट तैयार कर सकता है।";
+"NSPhotoLibraryAddUsageDescription" = "चैट की तस्वीरें और वीडियो अपनी फ़ोटो लाइब्रेरी में सेव करें।";

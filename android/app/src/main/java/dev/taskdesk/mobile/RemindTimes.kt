@@ -50,6 +50,7 @@ object RemindTimes {
             Lang.DE -> Locale.GERMANY
             Lang.ES -> Locale.forLanguageTag("es-ES")
             Lang.FR -> Locale.FRANCE
+            Lang.HI -> Locale.forLanguageTag("hi-IN")
             Lang.EN -> Locale.ENGLISH
         }
         val time = t.format(DateTimeFormatter.ofPattern("H:mm", loc))
